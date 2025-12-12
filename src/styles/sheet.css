@@ -1,0 +1,24 @@
+.sheetRoot {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.sheetTitle {
+  flex: 1;
+}
+
+.sheetContent {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.sheetFooter {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+}

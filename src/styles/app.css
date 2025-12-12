@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+body {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+.appRoot {
+  height: 100dvh;
+  width: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: #0b0b0c;
+}
+
+.mapArea {
+  position: relative;
+  min-height: 0;
+}
+
+.maplibreMap {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Ensure deck.gl renders above the basemap */
+.mapArea .deckgl-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.mapArea .deckgl-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* The overlay canvas can intercept gestures; route gestures to the WebGL canvas instead */
+.mapArea #deckgl-overlay {
+  pointer-events: none;
+}
+
+/* deck.gl v9 may render the WebGL canvas under a widget container */
+.mapArea .deck-widget-container {
+  position: absolute;
+  inset: 0;
+  z-index: 3 !important;
+}
+
+.mapArea .deck-widget-container canvas {
+  z-index: 2 !important;
+  pointer-events: auto;
+}
+
+.mapArea .deck-widget-container .maplibregl-map {
+  z-index: 1 !important;
+}
+
+.mapArea .maplibregl-canvas {
+  z-index: 0;
+}
+
+.bottomSheetArea {
+  height: 0;
+  overflow: hidden;
+  transition: height 180ms ease-in-out;
+  background: #fff;
+}
+
+.bottomSheetAreaHalf {
+  height: 50dvh;
+}
+
+.bottomSheetAreaFull {
+  height: 100dvh;
+  z-index: 10;
+}
+
+.floatingControls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.floatingControls * {
+  pointer-events: auto;
+}
+
+.fabLeftContainer {
+  position: absolute;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.fabRightContainer {
+  position: absolute;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.topRightCluster {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+/* deck.gl ZoomWidget placement: left side (mobile-friendly) */
+.mapArea .deck-widget.deck-widget-zoom {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+}
