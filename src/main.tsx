@@ -6,6 +6,9 @@ import "@deck.gl/widgets/stylesheet.css";
 import "./styles/app.css";
 import App from "./App.tsx";
 import { appTheme } from "./theme";
+import { registerSW } from "virtual:pwa-register";
+
+registerSW({ immediate: true });
 
 createRoot(document.getElementById("root")!).render(
   <ThemeProvider theme={appTheme}>

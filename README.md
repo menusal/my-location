@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+## My location (POC)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Mobile-first field tool POC to **create/edit saved locations** on top of a map.
 
-Currently, two official plugins are available:
+### What it does
+- **Full-screen map** (MapLibre) + **deck.gl marker** (draggable).
+- **Add location** (FAB `+`): opens a bottom-sheet form, shows a marker at the user location (or fallback), and lets you drag it.
+- **Locations list** (hamburger FAB): full-screen list; tapping an item opens edit mode.
+- **Persistence**: locations are stored in **localStorage**.
+- **Sync**: button shows `alert("Uploading data...")` (no backend).
+- **Basemaps**: CARTO basemaps (no token) + select switcher ([BASEMAP docs](https://deck.gl/docs/api-reference/carto/basemap)).
+- **Zoom**: official deck.gl `ZoomWidget` ([ZoomWidget docs](https://deck.gl/docs/api-reference/widgets/zoom-widget)).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Tech stack
+- Vite + React 19 + TypeScript
+- Material UI
+- deck.gl (React)
+- MapLibre via `react-map-gl`
+- Capacitor Geolocation (with web fallback)
 
-## React Compiler
+### Local storage
+- Key: `my-location.records.v1`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Getting started
+```bash
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Build
+```bash
+pnpm build
+pnpm preview
 ```
+
+### Capacitor (optional)
+This repo includes `capacitor.config.ts`. To run on a device you typically:
+```bash
+pnpm build
+npx cap init
+npx cap add ios # or android
+npx cap copy
+npx cap open ios
+```
+
+### Notes
+- App UI language is **English** by design.
+- Basemap usage must follow CARTO’s terms (see the deck.gl docs linked above).
